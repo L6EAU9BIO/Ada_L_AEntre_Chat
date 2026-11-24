@@ -79,6 +79,9 @@ CREATE TABLE reservations (
     customer_id        INTEGER REFERENCES customers (id) ON DELETE CASCADE,
     staff_id           INTEGER REFERENCES staffs (id) ON DELETE CASCADE,
     room_id            INTEGER NOT NULL REFERENCES rooms (id) ON DELETE RESTRICT,
+    nom_contact        TEXT NOT NULL,
+    prenom_contact    TEXT NOT NULL,
+    tel_contact        TEXT NOT NULL CHECK (tel_contact ~ '^0[1-9][0-9]{8}$'),
     CHECK (customer_id IS NOT NULL OR staff_id IS NOT NULL)
 );
 

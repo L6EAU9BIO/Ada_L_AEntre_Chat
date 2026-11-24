@@ -74,21 +74,21 @@ INSERT INTO cats (nom, date_arrivee, date_depart, date_naissance, race, sexe) VA
 
 -- -------------------------------------------------------------
 -- RESERVATIONS — semaine du 16 au 22 novembre 2026
--- room_id : 1 = Salon (20), 2 = L'Étage (15), 3 = Cocon (6)
+-- room_id : 1 = Salon (20), 2 = L'Étage (14), 3 = Cocon (10)
 -- Soit customer_id (réservation client), soit staff_id (créneau bloqué par l'équipe)
 -- -------------------------------------------------------------
-INSERT INTO reservations (date_reservation, places_reservation, customer_id, staff_id, room_id) VALUES
-('2026-11-16 09:00', 20, NULL, 2, 1),  -- lundi, Lucas bloque le Salon (grand ménage)
-('2026-11-16 14:00',  4, 1,    NULL, 1),  -- lundi, Salon
-('2026-11-17 10:30',  2, 2,    NULL, 3),  -- mardi, Cocon
-('2026-11-18 15:00',  8, 3,    NULL, 2),  -- mercredi, Étage (anniversaire)
-('2026-11-18 16:00',  6, 4,    NULL, 1),  -- mercredi, Salon
-('2026-11-19 10:00',  6, NULL, 3, 3),  -- jeudi, Inès bloque le Cocon (vétérinaire)
-('2026-11-19 14:00',  3, 5,    NULL, 3),  -- jeudi, Cocon (accès PMR)
-('2026-11-20 18:00', 15, NULL, 1, 2),  -- vendredi, Pomme privatise l'Étage (atelier dessin)
-('2026-11-21 11:00', 12, 6,    NULL, 1),  -- samedi, Salon
-('2026-11-21 14:00',  5, 7,    NULL, 2),  -- samedi, Étage
-('2026-11-22 16:00',  2, 8,    NULL, 3);  -- dimanche, Cocon (rencontre avec Bao)
+INSERT INTO reservations (date_reservation, places_reservation, customer_id, staff_id, room_id, nom_contact, prenom_contact, tel_contact) VALUES
+('2026-11-16 10:00', 20, NULL, 2,    1, 'Garnier',  'Lucas',   '0600000102'),  -- lundi, Lucas bloque le Salon (grand ménage)
+('2026-11-16 14:00',  4, 1,    NULL, 1, 'Dupuis',   'Claire',  '0600000201'),  -- lundi, Salon
+('2026-11-17 10:00',  2, 2,    NULL, 3, 'Lefebvre', 'Hugo',    '0600000202'),  -- mardi, Cocon
+('2026-11-18 15:00',  8, 3,    NULL, 2, 'Nguyen',   'Linh',    '0600000203'),  -- mercredi, Étage (anniversaire)
+('2026-11-18 16:00',  6, 4,    NULL, 1, 'Rousseau', 'Paul',    '0600000204'),  -- mercredi, Salon
+('2026-11-19 10:00',  6, NULL, 3,    3, 'Moreau',   'Inès',    '0600000103'),  -- jeudi, Inès bloque le Cocon (vétérinaire)
+('2026-11-19 14:00',  3, 5,    NULL, 3, 'Benali',   'Yasmine', '0600000205'),  -- jeudi, Cocon (accès PMR)
+('2026-11-20 17:00', 14, NULL, 1,    2, 'Martin',   'Pomme',   '0600000101'),  -- vendredi, Pomme privatise l'Étage (atelier dessin)
+('2026-11-21 11:00', 12, 6,    NULL, 1, 'Fontaine', 'Jeanne',  '0600000206'),  -- samedi, Salon
+('2026-11-21 14:00',  5, 7,    NULL, 2, 'Le Goff',  'Erwan',   '0600000207'),  -- samedi, Étage
+('2026-11-22 16:00',  2, 8,    NULL, 3, 'Perrin',   'Sacha',   '0600000208');  -- dimanche, Cocon (rencontre avec Bao)
 
 -- -------------------------------------------------------------
 -- INTERVENTIONS — soins et suivi des chats
