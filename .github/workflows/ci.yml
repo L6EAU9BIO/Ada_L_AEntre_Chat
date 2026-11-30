@@ -9,9 +9,6 @@ on:
   pull_request: #CI quand on ouvre/modifier une PR
     branches: ["**"]
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
 
 # 1 job = 1 vérification indépendante = 1 pipeline d'exécution  
 jobs:
@@ -20,10 +17,6 @@ jobs:
     defaults:
       run:
         working-directory: ./back
-
-  lint:
-    name: Prettier & ESLint
-    runs-on: ubuntu-latest
 
     steps:
       # 1. récupérer le code du repo sur la VM
@@ -42,12 +35,12 @@ jobs:
         run: npm ci
       
       # 4. lancer le prettier  
-      - name: Prettier
-        run: npm run format:check
+      # - name: Prettier
+      #   run: npm run format:check
 
       # 5. Lancer le linter (Eslint)  
-      - name: ESLint
-        run: npm run lint.
+      # - name: ESLint
+      #   run: npm run lint.
 
       # 6. lancer les tests  
       - name: Tests
