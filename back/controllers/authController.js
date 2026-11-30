@@ -3,16 +3,28 @@ import { ErrorHttp } from "../server/erreurs.js";
 
 const EMAIL_REGEX =
 /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9-]*\.)+[a-z]{2,}$/;
+const normEmail = (email) => email.trim().toLowerCase()
 
-function validerInscription({prenom}) {
+function validerInscription({nom, prenom, email, tel, motDePasse}) {
     const error = {}
+    if (typeof nom !== "string" || nom.trim() === ""){
+        error.nom = "Le nom est obligatoire"
+    }
     if(typeof prenom !== "string" || prenom.trim() === "") {
         error.prenom = "Le prénom est obligatoire"
     }
-    return error;
+    if(typeof email !== "string" || !EMAIL_REGEX.test(normEmail(email))){
+        error.email = "Le mail est obligatoire et doit correspondre au format attendu"
+    }
+    if(typeof tel !== "string" || tel.length < 10 ){
+        error.tel = "Le numéro de téléphone est abscent ou ne correspond pas au format attendu";
+    }
+    if(typeof motDePasse !== "string"  || motDePasse.length < 8){
+        error.motDePasse = "Mot de passe abscent ou format invalide"
+    }
+    return error
 };
 
-const normEmail = (email) => email.trim().toLowerCase()
 
 /**
  * @openapi
