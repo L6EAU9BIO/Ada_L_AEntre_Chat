@@ -115,29 +115,36 @@ function FormulaireReservation({ salle, onRetour }) {
 
       <form className="formulaire-reservation" onSubmit={handleSubmit}>
         <h3 className="titre-pastille">Réserver au bar à chat</h3>
-        <p className="intitule">Nombre de personnes</p>
-        <div className="compteur">
-          <button type="button" onClick={moins}>
-            -
-          </button>
-          <span>{personnes}</span>
-          <button type="button" onClick={plus}>
-            +
-          </button>
+
+        <div className="ligne-champs">
+          <div className="champ">
+            <p className="intitule">Nombre de personnes</p>
+            <div className="compteur">
+              <button type="button" onClick={moins}>
+                -
+              </button>
+              <span>{personnes}</span>
+              <button type="button" onClick={plus}>
+                +
+              </button>
+            </div>
+            <p className="info-places">
+              {places / PLACES_PAR_TABLES} tables(s) - {places} places bloquées
+            </p>
+          </div>
+          <div className="champ">
+            <label htmlFor="date" className="intitule">
+              Choisir une date
+            </label>
+            <input
+              id="date"
+              type="date"
+              min={aujourdhui}
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+            />
+          </div>
         </div>
-        <p className="info-places">
-          {places / PLACES_PAR_TABLES} tables(s) - {places} places bloquées
-        </p>
-        <label htmlFor="date" className="intitule">
-          Choisir une date
-        </label>
-        <input
-          id="date"
-          type="date"
-          min={aujourdhui}
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-        />
         <p className="intitule">Choisir un horaire</p>
 
         {date === "" && <p>Choisis d'abord une date.</p>}
@@ -157,34 +164,41 @@ function FormulaireReservation({ salle, onRetour }) {
             </button>
           ))}
         </div>
-
-        <label htmlFor="nom_contact" className="intitule">
-          Nom
-        </label>
-        <input
-          id="nom_contact"
-          type="text"
-          value={nomContact}
-          onChange={(e) => setNomContact(e.target.value)}
-        />
-        <label htmlFor="prenom_contact" className="intitule">
-          Prénom
-        </label>
-        <input
-          id="prenom_contact"
-          type="text"
-          value={prenomContact}
-          onChange={(e) => setPrenomContact(e.target.value)}
-        />
-        <label htmlFor="tel_contact" className="intitule">
-          Numéro de téléphone
-        </label>
-        <input
-          id="tel_contact"
-          type="tel"
-          value={telContact}
-          onChange={(e) => setTelContact(e.target.value)}
-        />
+        <div className="ligne-champs">
+          <div className="champ">
+            <label htmlFor="nom_contact" className="intitule">
+              Nom
+            </label>
+            <input
+              id="nom_contact"
+              type="text"
+              value={nomContact}
+              onChange={(e) => setNomContact(e.target.value)}
+            />
+          </div>
+          <div className="champ">
+            <label htmlFor="prenom_contact" className="intitule">
+              Prénom
+            </label>
+            <input
+              id="prenom_contact"
+              type="text"
+              value={prenomContact}
+              onChange={(e) => setPrenomContact(e.target.value)}
+            />
+          </div>
+          <div className="champ">
+            <label htmlFor="tel_contact" className="intitule">
+              Numéro de téléphone
+            </label>
+            <input
+              id="tel_contact"
+              type="tel"
+              value={telContact}
+              onChange={(e) => setTelContact(e.target.value)}
+            />
+          </div>
+        </div>
 
         {complet && (
           <p className="resume">

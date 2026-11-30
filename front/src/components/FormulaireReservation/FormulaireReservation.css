@@ -133,3 +133,18 @@
     background-color: #f8f6f0;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
+
+.ligne-champs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
