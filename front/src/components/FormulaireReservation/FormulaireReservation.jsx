@@ -67,11 +67,17 @@ function FormulaireReservation({ salle, onRetour }) {
         date_reservation: `${date}T${horaireValide}`,
         places_reservation: personnes,
         room_id: salle.id,
+        nom_contact: nomContact,
+        prenom_contact: prenomContact,
+        tel_contact: telContact.replaceAll(" ",""),
       });
       setMessage(
         `Réservation enregistrée : ${personnes} personne(s) le ${formaterDate(date)} à ${horaireValide}.`,
       );
       setHoraire("");
+      setNomContact("");
+      setPrenomContact("");
+      setTelContact("");
       const data = await listerReservation(salle.id, date);
       setReservationDuJour(data);
     } catch (err) {
