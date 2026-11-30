@@ -8,6 +8,8 @@ import Booking from "./components/Booking/Booking.jsx";
 import Connexion from "./pages/Connexion.jsx";
 import Reservation from "./pages/Reservation.jsx";
 import ConsulterReservations from "./pages/ConsulterReservations.jsx";
+import Inscription from "./pages/Inscription.jsx";
+
 
 function App() {
   return (
@@ -15,6 +17,7 @@ function App() {
       <Header />
       <Routes>
         <Route path="/connexion" element={<Connexion />} />
+        <Route path="/inscription" element={<Inscription />} />
         <Route element={<RouteProtegee />}>
           <Route element={<Layout />}>
             <Route path="/" element={<Navigate to="/reservation" replace />}/>
