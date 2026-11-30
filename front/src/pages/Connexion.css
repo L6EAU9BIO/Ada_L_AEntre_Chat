@@ -1,8 +1,35 @@
+/* La page : fond beige + centrage vertical et horizontal */
 .page-connexion {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: calc(100vh - 9rem);
-    padding: 1rem;
-    box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* ← centre horizontalement */
+  align-items: center;     /* ← centre verticalement */
+}
+
+/* La carte blanche : englobe le formulaire ET le lien */
+.carte-connexion {
+  background-color: white;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 24rem;
+}
+
+/* Le lien, sous le bouton, dans la carte */
+.lien-inscription {
+  text-align: center;
+  margin-top: 1.5rem;   
+  font-size: 0.9rem;
+  color: #6b5b4f;
+}
+
+.lien-inscription a {
+  color: #e8a04c;       
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lien-inscription a:hover {
+  text-decoration: underline;
 }
