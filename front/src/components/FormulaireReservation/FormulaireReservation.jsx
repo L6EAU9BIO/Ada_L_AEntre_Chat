@@ -22,6 +22,10 @@ function FormulaireReservation({ salle, onRetour }) {
   const [envoi, setEnvoi] = useState(false);
   const [message, setMessage] = useState("");
   const [erreurEnvoi, setErreurEnvoi] = useState("");
+  const [nomContact, setNomContact] = useState("");
+  const [prenomContact, setPrenomContact] = useState("");
+  const [telContact, setTelContact] = useState("");
+
 
   useEffect(() => {
     if (date === "") return;
@@ -147,6 +151,35 @@ function FormulaireReservation({ salle, onRetour }) {
             </button>
           ))}
         </div>
+
+        <label htmlFor="nom_contact" className="intitule">
+          Nom
+        </label>
+        <input
+          id="nom_contact"
+          type="text"
+          value={nomContact}
+          onChange={(e) => setNomContact(e.target.value)}
+        />
+        <label htmlFor="prenom_contact" className="intitule">
+          Prénom
+        </label>
+        <input
+          id="prenom_contact"
+          type="text"
+          value={prenomContact}
+          onChange={(e) => setPrenomContact(e.target.value)}
+        />
+        <label htmlFor="tel_contact" className="intitule">
+          Numéro de téléphone
+        </label>
+        <input
+          id="tel_contact"
+          type="tel"
+          value={telContact}
+          onChange={(e) => setTelContact(e.target.value)}
+        />
+
         {complet && (
           <p className="resume">
             Votre réservation : {personnes} personne(s) - {salle.nom} - le{" "}

@@ -124,7 +124,9 @@
     font-weight: 800;
 }
 
-.formulaire-reservation input[type="date"] {
+.formulaire-reservation input[type="date"],
+.formulaire-reservation input[type="text"],
+.formulaire-reservation input[type="tel"] {
     padding: 0.5rem 1rem;
     border: none;
     border-radius: 1rem;
