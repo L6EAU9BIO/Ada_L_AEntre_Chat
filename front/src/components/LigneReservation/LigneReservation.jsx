@@ -33,7 +33,7 @@ function LigneReservation({ reservation, capacite, onModifier, onSupprimer}) {
 
     return (
         <li className="ligne-reservation">
-            {reservation.places_reservation} personne(s)
+            {reservation.places_reservation} personne(s), {reservation.nom_contact} {reservation.prenom_contact} <a href={`tel:${reservation.tel_contact}`}>{reservation.tel_contact}</a>
             <div className="actions">
                 <button type="button" className="modifier" onClick={() => setEdition(true)}>Modifier</button>
                 <button type="button" className="supprimer" onClick={() => onSupprimer(reservation.id)}>Supprimer</button>
