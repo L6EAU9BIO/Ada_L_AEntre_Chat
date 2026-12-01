@@ -1,54 +1,46 @@
-# STEP 1 : nommer le fichier 
-name: CI  
+# STEP 1 : nommer le fichier
+name: CI
 
-# STEP 2 : le déclencheur -> définir les élements qui lancent le workflow
-# on = trigger = déclencheur
+# STEP 2 : déclencheurs
 on:
-  push: # CI quand on push
-    branches: ["**"] # sur n'importe quelle branches
-  pull_request: #CI quand on ouvre/modifier une PR
+  push:
+    branches: ["**"]
+  pull_request:
     branches: ["**"]
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
-# 1 job = 1 vérification indépendante = 1 pipeline d'exécution  
 jobs:
-  backend:  # VM où je fais les vérifs
-    runs-on: ubuntu-latest # ds VM ubuntu fournie par GitHub
+  backend:
+    name: Prettier, ESLint & Tests
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: ./back
 
-  lint:
-    name: Prettier & ESLint
-    runs-on: ubuntu-latest
-
     steps:
       # 1. récupérer le code du repo sur la VM
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      # 2. installer node.js  
+      # 2. installer Node.js
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
+          cache-dependency-path: back/package-lock.json
 
-      # 3. installer le projet
+      # 3. installer les dépendances
       - name: Install dependencies
         run: npm ci
-      
-      # 4. lancer le prettier  
+
+      # 4. Prettier
       - name: Prettier
         run: npm run format:check
 
-      # 5. Lancer le linter (Eslint)  
+      # 5. ESLint
       - name: ESLint
-        run: npm run lint.
+        run: npm run lint
 
-      # 6. lancer les tests  
+      # 6. Tests
       - name: Tests
         run: npm test
