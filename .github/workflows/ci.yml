@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: back/package-lock.json
+          cache-dependency-path: back/package.json
 
       # 3. installer les dépendances
       - name: Install dependencies
