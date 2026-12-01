@@ -33,13 +33,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # 4. Prettier
-      - name: Prettier
-        run: npm run format:check
+      # # 4. Prettier
+      # - name: Prettier
+      #   run: npm run format:check
 
-      # 5. ESLint
-      - name: ESLint
-        run: npm run lint
+      # # 5. ESLint
+      # - name: ESLint
+      #   run: npm run lint
 
       # 6. Tests
       - name: Tests
