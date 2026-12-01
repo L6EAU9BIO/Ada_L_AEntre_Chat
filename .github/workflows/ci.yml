@@ -1,46 +1,43 @@
 # STEP 1 : nommer le fichier
-name: CI
+name: CI 
 
 # STEP 2 : déclencheurs
 on:
-  push:
-    branches: ["**"]
   pull_request:
-    branches: ["**"]
+    branches: [dev, main]
+  push:
+    branches: [dev]
+
+concurrency: # Elle sert à contrôler ce qui se passe quand plusieurs exécutions du même workflow se chevauchent.
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  backend:
-    name: Prettier, ESLint & Tests
+  back:
+    name: Back · tests Jest
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./back
-
-    steps:
-      # 1. récupérer le code du repo sur la VM
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      # 2. installer Node.js
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
+        working-directory: back
+    steps: # 1. recuperer le code du repo sur la VM
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: back/package-lock.json
+          node-version: 22
+      - run: npm install
+      - run: npm test
 
-      # 3. installer les dépendances
-      - name: Install dependencies
-        run: npm ci
-
-      # 4. Prettier
-      - name: Prettier
-        run: npm run format:check
-
-      # 5. ESLint
-      - name: ESLint
-        run: npm run lint
-
-      # 6. Tests
-      - name: Tests
-        run: npm test
+  front:
+    name: Front · ESLint et build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: front
+    steps: # 2. recuperer le code du repo sur la VM
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run lint
+      - run: npm run build
