@@ -4,9 +4,9 @@ name: CI
 # STEP 2 : déclencheurs
 on:
   push:
-    branches: ["**"]
+    branches: ["**"] # ce declenche sur m'importe quelles branches
   pull_request:
-    branches: ["**"]
+    branches: ["**"] 
 
 jobs:
   backend:
@@ -27,19 +27,19 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: back/package.json
+          cache-dependency-path: back/package-lock.json
 
       # 3. installer les dépendances
       - name: Install dependencies
         run: npm ci
 
-      # # 4. Prettier
-      # - name: Prettier
-      #   run: npm run format:check
+      # 4. Prettier
+      - name: Prettier
+        run: npm run format:check
 
       # # 5. ESLint
-      # - name: ESLint
-      #   run: npm run lint
+      - name: ESLint
+        run: npm run lint
 
       # 6. Tests
       - name: Tests
