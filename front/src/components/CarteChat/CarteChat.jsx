@@ -7,7 +7,7 @@ function calculerAge(dateNaissance) {
     const naissance = new Date(dateNaissance);
     const maintenant = new Date();
     let age = maintenant.getFullYear() - naissance.getFullYear();
-    // Ajuste si l'anniversaire n'est pas encore passé cette année
+    // Ajuste, si l'anniversaire n'est pas encore passé cette année
     const mois = maintenant.getMonth() - naissance.getMonth();
     if (mois < 0 || (mois === 0 && maintenant.getDate() < naissance.getDate())) {
         age--;
