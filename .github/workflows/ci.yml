@@ -44,3 +44,47 @@ jobs:
       # 6. Tests
       - name: Tests
         run: npm test
+
+
+  frontend:
+    # VM où je fais les vérifs
+    runs-on: ubuntu-latest
+    # étapes du job frontend
+    defaults:
+      run:
+        # les commandes se font dans le dossier front
+        working-directory: ./front
+
+    steps:
+      # 1. récupérer le code du repo sur la VM
+      - name:  Récupérer le code
+        uses: actions/checkout@v4
+
+      # 2. installer node.js
+      - name:  Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          # le cache doit pointer vers le package-lock.json du dossier front
+          cache-dependency-path: front/package-lock.json
+
+      # 3. installer le projet
+      - name:  Installer les dépendances
+        run: npm ci
+
+      # 4. Lancer le prettier
+      - name:  Vérifier le formatage
+        run: npm run format:check
+
+      # 5. Lancer le linter (ESLint)
+      - name:  Lancer le lint
+        run: npm run lint
+
+      # 6. lancer les tests 
+      # - name:  Lancer les tests
+      #   run: npm run test
+
+      # permet de vérifier que le projet compile bien
+      - name:  Builder le projet
+        run: npm run build
