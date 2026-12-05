@@ -15,6 +15,9 @@ jobs:
     defaults:
       run:
         working-directory: back
+    env:
+      JWT_SECRET: ${{ secrets.JWT_SECRET }} # Secret du JWT mis sans le github action
+      DATABASE_URL: ${{ secrets.DATABASE_URL}} # Secret URlde la base de donnée mis dans github action
     steps: # 1. recuperer le code du repo sur la VM
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
