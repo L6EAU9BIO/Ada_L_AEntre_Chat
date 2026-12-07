@@ -4,7 +4,6 @@ import express from "express";
 import cors from "cors";
 import healthRoutes from "../routes/healthRoutes.js";
 import { testConnexionDemarrage } from "../services/DbService.js";
-import routerAdmin from "../routes/admin.js"
 import routerChat from "../routes/chat.js"
 import routerClient from "../routes/client.js"
 import routerReservation from "../routes/reservation.js"
@@ -31,7 +30,6 @@ app.use((req, res, next) => {
 // ROUTES
 
 app.use("/api/auth", routerAuth);
-app.use("/api/admin", routerAdmin);
 app.use("/api/chat", routerChat);
 app.use("/api/client", routerClient);
 app.use("/api/reservation", routerReservation);

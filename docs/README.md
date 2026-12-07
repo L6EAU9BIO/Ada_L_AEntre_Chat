@@ -87,7 +87,6 @@ lovelace_factory/
 │   │   ├── server.js        # point d'entrée de l'API Express
 │   │   └── db.js            # connexion à PostgreSQL (pool pg)
 │   └── routes/              # une route par ressource
-│       ├── admin.js
 │       ├── chat.js
 │       ├── client.js
 │       ├── reservation.js
@@ -308,7 +307,7 @@ Toutes les routes sont préfixées par `/api`. Les routes marquées 🔒 demande
 | DELETE 🔒 | `/reservation/:id` | Supprimer une réservation |
 | GET | `/health/db` | Tester la connexion à la base |
 
-Les routes `/chat`, `/client`, `/staff`, `/task` et `/admin` existent pour les fonctionnalités suivantes ; elles ne sont pas utilisées par la V1. `/client`, `/staff` et `/task` sont encore vides ; `/chat` propose un CRUD complet mais **sans `verifyToken`** pour l'instant (voir Limites connues).
+Les routes `/chat`, `/client`, `/staff`, `/task` existent pour les fonctionnalités suivantes ; elles ne sont pas utilisées par la V1. `/client`, `/staff` et `/task` sont encore vides ; `/chat` propose un CRUD complet mais **sans `verifyToken`** pour l'instant (voir Limites connues).
 
 ---
 
@@ -316,7 +315,6 @@ Les routes `/chat`, `/client`, `/staff`, `/task` et `/admin` existent pour les f
 
 - **Swagger** : seules les routes `/chat` et `/health/db` sont annotées ; la réservation et l'authentification ne le sont pas encore, et la page de documentation n'est pas servie (`swagger-jsdoc` et `swagger-ui-express` sont installés).
 - **Routes `/chat` non protégées** : contrairement à `/reservation` et `/rooms`, elles ne passent pas par `verifyToken`. À corriger avant de brancher la fonctionnalité.
-- **Route `/admin`** : le routeur déclare le chemin `/api/admin` alors qu'il est déjà monté sur `/api/admin` ; l'URL effective est donc `/api/admin/api/admin`.
 - **Rôles** : la gérante et les employés ont pour l'instant les mêmes droits.
 - **Inscription client** (fonctionnalité Could) : la validation des champs est incomplète ; 6 tests sur 58 sont rouges (`creatAuthController.test.js`).
 - **Règles du cadrage pas encore appliquées** : dimanche grisé, nom et téléphone du client obligatoires.
