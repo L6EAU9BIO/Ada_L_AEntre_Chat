@@ -56,6 +56,7 @@ Le choix de la stack est justifié dans l'[ADR 0005](adr/0005-choix-stack-techni
 ## Structure du projet
 
 ```
+<<<<<<< Updated upstream
 Ada_L_AEntre_Chat/
 ├── .env.exemple        # modèle des variables d'environnement
 ├── back/               # API Express
@@ -79,6 +80,43 @@ Ada_L_AEntre_Chat/
 ├── db/                 # docker-compose.yml, migrations, seed
 ├── docs/adr/           # décisions d'architecture (5 ADR)
 └── build/              # dossier de cadrage et wireframes
+=======
+lovelace_factory/
+├── back/
+│   ├── server/
+│   │   ├── server.js        # point d'entrée de l'API Express
+│   │   └── db.js            # connexion à PostgreSQL (pool pg)
+│   └── routes/              # une route par ressource
+│       ├── admin.js
+│       ├── chat.js
+│       ├── client.js
+│       ├── reservation.js
+│       ├── staff.js
+│       └── task.js
+├── db/
+│   ├── docker-compose.yml   # conteneur PostgreSQL (non versionné)
+│   ├── migration_up.sql     # création des tables
+│   ├── migration_down.sql   # suppression des tables
+│   └── seed.sql             # données de test
+├── front/
+│   ├── assets/              # logo et visuels du site
+│   └── src/                 # composants React
+├── build/
+│   └── wireframe/           # maquettes des parcours de la V1
+|   └── dossier/
+|      ├── capture/
+│      ├── Section-1/
+│      ├── Section-3.1/
+│      ├── Section-3.2/
+│      ├── Section-4.1/
+|      ├── Section-4.3/
+|      ├── Section-5.3/
+|      ├── Section-6/
+│      └── 
+├── .env.exemple             # modèle des variables d'environnement
+└── package.json
+
+>>>>>>> Stashed changes
 ```
 
 ---
