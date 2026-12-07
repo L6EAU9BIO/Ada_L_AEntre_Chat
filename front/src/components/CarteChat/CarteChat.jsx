@@ -24,9 +24,8 @@ function formatDate(date) {
     });
 }
 
-function CarteChat({ chat, onDemanderAdoption }) {
+function CarteChat({ chat,}) {
     const age = calculerAge(chat.date_naissance);
-    const estDisponible = !chat.date_depart;
 
     return (
         <article className="carte-chat">
@@ -37,9 +36,7 @@ function CarteChat({ chat, onDemanderAdoption }) {
 
             <div className="chat-infos">
                 <h3>{chat.nom}</h3>
-
                 <p className="chat-race">{chat.race}</p>
-
                 <p className="chat-details">
                     {chat.sexe === "M" ? "Mâle" : "Femelle"}
                     {age !== null && ` · ${age} an${age > 1 ? "s" : ""}`}
@@ -49,14 +46,6 @@ function CarteChat({ chat, onDemanderAdoption }) {
                     Arrivé le {formatDate(chat.date_arrivee)}
                 </p>
             </div>
-
-            <button
-                className="bouton-adopter"
-                disabled={!estDisponible}
-                onClick={() => onDemanderAdoption(chat.id)}
-            >
-                {estDisponible ? "Demander à adopter" : "Déjà adopté"}
-            </button>
         </article>
     );
 }
