@@ -1,9 +1,8 @@
-import "./Chat.css";
-import { useAdoptChat } from "../hooks/adoptChat.js";
-import CarteChat from "../components/CarteChat.jsx";
+import { useChats } from "../hooks/useChats.js";
+import CarteChat from "../components/CarteChat/CarteChat.jsx";
 
 function Chat() {
-    const { chats, chargement, erreur } = useAdoptChat();
+    const { chats, chargement, erreur } = useChats();
     
 
     if (chargement) return <p>Chargement ...</p>;
@@ -11,7 +10,7 @@ function Chat() {
 
     return (
         <section className="page-chats">
-            <h1>Nos chats</h1>
+            <h1>Nos résidents</h1>
 
             {chats.length === 0 ? (
                 <p>Aucun chat pour le moment.</p>
