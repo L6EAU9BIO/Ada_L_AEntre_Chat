@@ -6,6 +6,8 @@ services:
       - ../back/.env
 
     ports:
+     # Port lié à 127.0.0.1 : la base n'est joignable que depuis cette machine
+     # (pas depuis le réseau). L'API s'y connecte en localhost, rien ne change pour elle.
       - "127.0.0.1:5432:5432"
     volumes:
       - aentre_chats_data:/var/lib/postgresql
