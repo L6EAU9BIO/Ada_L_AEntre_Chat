@@ -22,6 +22,10 @@ En production, les secrets doivent être changés **régulièrement** et **immé
 | --- | --- |
 | `JWT_SECRET` | Tous les 90 jours en production |
 
+### Le niveau de risques 
+
+Le risque des dependances accepter est **moderate** au dela **hight**, **critical** ne sont pas accepter 
+
 ## 3. Commandes utiles
 
 ### Générer un secret JWT
