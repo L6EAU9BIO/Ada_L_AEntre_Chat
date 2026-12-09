@@ -128,6 +128,14 @@ CREATE UNIQUE INDEX uniq_cats_customers_adoption_en_cours
     ON cats_customers (cat_id)
     WHERE date_adoption IS NOT NULL AND date_retour IS NULL;
 
+-- Pour stocker l'horaire choisi (la maquette montre 12H, 13H15...)
+ALTER TABLE cats_customers ADD COLUMN creneau TEXT;
+
+-- Anti double-réservation : un chat ne peut pas avoir 2 rencontres
+-- le même jour au même créneau
+ALTER TABLE cats_customers
+    ADD CONSTRAINT rencontre_unique UNIQUE (cat_id, date_rencontre, creneau);
+
 -- Index sur les clés étrangères (PostgreSQL ne les crée pas tout seul)
 CREATE INDEX idx_reservations_room_date ON reservations (room_id, date_reservation);
 CREATE INDEX idx_reservations_customer  ON reservations (customer_id);
