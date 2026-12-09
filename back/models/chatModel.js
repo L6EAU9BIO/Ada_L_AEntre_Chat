@@ -46,3 +46,25 @@ export async function remove(id) {
     const { rowCount } = await pool.query("DELETE FROM cats WHERE id = $1", [id])
     return rowCount > 0
 }
+
+// Les dates déjà réservées pour un chat
+export async function findRencontresByCatId(catId) {
+    const { rows } = await pool.query(
+        `SELECT date_rencontre, creneau
+         FROM cats_customers
+         WHERE cat_id = $1`,
+        [catId]
+    );
+    return rows;
+}
+
+// Crée la demande de rencontre
+export async function createRencontre(catId, customerId, dateRencontre, creneau) {
+    const { rows } = await pool.query(
+        `INSERT INTO cats_customers (cat_id, customer_id, date_rencontre, creneau)
+         VALUES ($1, $2, $3, $4)
+         RETURNING *`,
+        [catId, customerId, dateRencontre, creneau]
+    );
+    return rows[0];
+}

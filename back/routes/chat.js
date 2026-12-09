@@ -10,5 +10,8 @@ routerChat.post("/", chatController.creatChat)
 routerChat.put("/:id", chatController.updateChat)
 routerChat.delete("/:id", chatController.deleteChat)
 
+routerChat.get("/:id/rencontres", chatController.getRencontres)
+routerChat.post("/:id/rencontres", chatController.creatRencontres)
+
 
 export default routerChat

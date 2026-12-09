@@ -241,3 +241,39 @@ export async function deleteChat(req, res, next){
         return next(error)
     }
 }
+
+export async function getRencontres(req, res, next) {
+    try {
+        const catId = Number(req.params.id)
+        if (!Number.isInteger(catId)) {
+            return res.status(400).json({ message: "Identifiant invalide" })
+        }
+
+        const rencontres = await chatService.findRencontresByCatId(catId)
+        res.json(rencontres)
+    } catch (err) {
+        next(err)
+    }
+}
+
+export async function creatRencontres(req, res, next) {
+    try {
+        const catId = Number(req.params.id)
+        const customerId = req.user.id          // fourni par requireAuth
+        const { date_rencontre, creneau } = req.body
+
+        if (!Number.isInteger(catId) || !date_rencontre || !creneau) {
+            return res.status(400).json({ message: "Champs manquants ou invalides" })
+        }
+
+        const rencontre = await chatService.createRencontre(
+            catId, customerId, date_rencontre, creneau
+        )
+        res.status(201).json(rencontre)
+    } catch (err) {
+        if (err.code === "23505") {   // violation de contrainte unique (PostgreSQL)
+            return res.status(409).json({ message: "Ce créneau est déjà réservé" })
+        }
+        next(err)
+    }
+}
