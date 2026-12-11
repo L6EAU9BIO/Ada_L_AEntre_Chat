@@ -1,0 +1,41 @@
+.filtres-adoption {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.filtre-input {
+    flex: 1;
+    max-width: 320px;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 1rem;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    font-size: 1rem;
+    color: #4a3f35;
+}
+
+.filtre-input::placeholder {
+    color: #a99e92;
+    font-weight: 600;
+}
+
+.filtre-input:focus {
+    outline: 2px solid #e8a04c;
+}
+
+.filtre-bouton {
+    padding: 0.8rem 2.5rem;
+    border: none;
+    border-radius: 1rem;
+    background-color: #e8a04c;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.filtre-bouton:hover {
+    background-color: #d18d3a;
+}
