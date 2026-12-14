@@ -1,9 +1,9 @@
 import pg from "pg";
 import { readFileSync } from "node:fs";
 
-// Chemin relatif à ce script : api/scripts → api/migrations
+// Chemin relatif à ce script : api/scripts → back/migrations
 const sql = readFileSync(
-  new URL("../../db/migration-up.sql", import.meta.url),
+  new URL("../../db/migration_up.sql", import.meta.url),
   "utf8"
 );
 
