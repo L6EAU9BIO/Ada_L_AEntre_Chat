@@ -71,10 +71,12 @@ export async function inscription(req, res, next) {
 }
 
 const DUREE_SESSION = 8 * 60 * 60 * 1000
+
+const EN_PRODUCTION = process.env.NODE_ENV === "production";
 const OPTIONS_COOKIE = {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production"
+    sameSite: EN_PRODUCTION ? "none" : "lax",
+    secure: EN_PRODUCTION
 }
 
 /**
