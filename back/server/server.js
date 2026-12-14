@@ -49,7 +49,7 @@ app.use(gestionErreurs);
 
 
 // DÉMARRAGE
-app.listen(3000, () => {
+app.listen(process.env.PORT | 3000, () => {
   console.log("Serveur sur http://localhost:3000");
   // Test de connexion PostgreSQL au démarrage
   testConnexionDemarrage();
