@@ -24,6 +24,6 @@ dist-ssr
 *.sw?
 
 .env
-.env.prod
+.env.production
 
 back/request.http
