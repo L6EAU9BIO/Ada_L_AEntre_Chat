@@ -7,7 +7,13 @@
     "start": "node ./server/server.js",
     "dev": "nodemon ./server/server.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "db:migrate": "node scripts/migrate.js",
+    "db:create-user": "node scripts/create-user.js",
+    "db:seed": "node scripts/seed.js",
+    "db:migrate:prod": "node --env-file=.env.production scripts/migrate.js",
+    "db:create-user:prod": "node --env-file=.env.production scripts/create-user.js",
+    "db:seed:prod": "node --env-file=.env.production scripts/seed.js"
   },
   "keywords": [],
   "author": "",
