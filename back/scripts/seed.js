@@ -8,9 +8,9 @@ await client.connect();
 try {
   // 1. Les salles (nom est UNIQUE : on peut relancer sans doublon)
   const salles = [
-    ["Salon", 30, true, "Salle principale"],
-    ["L'Étage", 20, false, "Salle à l'étage"],
-    ["Cocon", 8, true, "Petit espace calme"],
+    ["Salon", 20, true, "Salle principale"],
+    ["L'Étage", 14, false, "Salle à l'étage"],
+    ["Cocon", 10, true, "Petit espace calme"],
   ];
   for (const [nom, places, pmr, description] of salles) {
     await client.query(
