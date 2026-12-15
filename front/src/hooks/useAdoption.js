@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { getChats, getDateReserver, creerRencontre } from "../services/adoptionApi.js";
 
-export function useChat(){
+export function useAdoption(){
     const [chat, setChat] = useState([])
     const [chargement, setChargement] = useState(true)
     const [erreur, setErreur] = useState(null)
 
     // Filtre
-    const [filtres, setFiltres] = useState[{ race: ""}]
+    const [filtres, setFiltres] = useState({ race: ""})
 
     // Chat selectionner + ses dates 
     const [chatSelectionner, setChatSelectionner] = useState(null)
@@ -18,11 +18,11 @@ export function useChat(){
     const [creneauChoisie, setCreneauChoisie] = useState(null)
     
     useEffect(() => {
-          getChats()
-          .then((data) => setChat(data.chat ?? data))
-          .catch((err) => setErreur(err.message))
-          .finally(() => setChargement(false))
-    }, [filtres])
+    getChats(filtres)
+        .then((data) => setChat(Array.isArray(data) ? data : data.chat ?? []))
+        .catch((err) => setErreur(err.message))
+        .finally(() => setChargement(false))
+}, [filtres])
 
    // Quand on clique sur une carte : on charge ses dates indisponibles
     function selectionnerChat(chat) {

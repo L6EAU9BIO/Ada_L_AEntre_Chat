@@ -1,0 +1,55 @@
+/* La carte d'un chat */
+.adopt-chat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.adopt-chat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Le nom du chat */
+.adopt-chat-nom {
+    margin: 0 0 0.75rem;
+    font-size: 1.3rem;
+}
+
+/* La liste : race, sexe, âge */
+.adopt-chat-infos {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+/* Le bouton d'adoption, poussé en bas de la carte */
+.adopt-chat-bouton {
+    margin-top: auto;
+    cursor: pointer;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background-color: #ff3e00;   /* à remplacer par la couleur de ton site */
+    color: white;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+.adopt-chat-bouton:hover {
+    filter: brightness(1.1);
+}
+
+.adopt-chat-bouton:active {
+    transform:scale(0.96);
+}

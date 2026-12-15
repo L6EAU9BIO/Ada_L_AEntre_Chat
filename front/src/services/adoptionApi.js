@@ -4,7 +4,7 @@ export function getChats(filtres = {}){
     const params = new URLSearchParams()
     if (filtres.race) params.set("race", filtres.race)
     const query = params.toString()
-return request(`/chat${query} : ""`)
+return request(`/chat${query ? `?{query}` : ""}`)
 }
 
 // Les dates deja occuper pour un chat

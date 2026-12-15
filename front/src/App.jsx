@@ -10,6 +10,7 @@ import Reservation from "./pages/Reservation.jsx";
 import ConsulterReservations from "./pages/ConsulterReservations.jsx";
 import Inscription from "./pages/Inscription.jsx";
 import Chat from "./pages/Chat.jsx"
+import Adoption from "./pages/Adoption.jsx"
 
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
 
             <Route path="/chat" element={<Chat />} />
           </Route>
+          <Route path="/adoption" element={<Adoption />}/>
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
