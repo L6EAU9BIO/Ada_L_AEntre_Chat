@@ -8,9 +8,9 @@ await client.connect();
 try {
   // 1. Les salles (nom est UNIQUE : on peut relancer sans doublon)
   const salles = [
-    ["Salon", 20, true, "Salle principale"],
-    ["L'Étage", 14, false, "Salle à l'étage"],
-    ["Cocon", 10, true, "Petit espace calme"],
+    ["Le Salon", 20, true, "La grande salle de plain-pied, ouverte sur la vitrine. Canapés, tables basses et arbres à chats au plafond : c''est ici que la plupart des pensionnaires font la sieste au soleil. Idéale pour les groupes et les anniversaires."],
+    ["L'Étage", 14, false, "Au premier étage, accessible uniquement par un escalier en colimaçon. Ambiance bibliothèque, lumière tamisée, coussins au sol et passerelles murales pour les chats grimpeurs. Parfaite pour lire ou travailler au calme."],
+    ["Le Cocon", 10, true, "Petite pièce feutrée en rez-de-chaussée, pensée pour les chats timides et les visites en petit comité. Éclairage doux, bruit limité, accès de plain-pied. Recommandée pour une première rencontre avant une adoption."],
   ];
   for (const [nom, places, pmr, description] of salles) {
     await client.query(
