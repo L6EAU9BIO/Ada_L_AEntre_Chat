@@ -36,6 +36,9 @@ const VALID_BODY = {
   places_reservation: 4,
   customer_id: null,
   room_id: 3,
+  nom_contact: 'Peuplu',
+  prenom_contact: 'Jean',
+  tel_contact: '0722345623'
 }
 
 beforeEach(() => {
@@ -49,6 +52,13 @@ describe("creatReservation : validation des champs", () => {
     ['places manquantes', { places_reservation: null }],
     ['places à 0', { places_reservation: 0 }],
     ['room manquante', { room_id: null }],
+    ['nom vide', {nom_contact: '  '}],
+    ['nom invalide', {nom_contact: 564}],
+    ['prenom vide', {prenom_contact: '  '}],
+    ['tel invalide' , {tel_contact: 'Louis'}],
+    ['tel vide' , {tel_contact: ''}],
+    ['tel commence par 00' , {tel_contact: '0077768746'}],
+    ['tel avec espaces' , {tel_contact: '07 80 56 73 26'}]
   ])('appelle next avec une ErrorHttp si : %s', async (_nom, champ) => {
     const req = { body: { ...VALID_BODY, ...champ }, utilisateur: UTILISATEUR }
     const res = creatMockRes()

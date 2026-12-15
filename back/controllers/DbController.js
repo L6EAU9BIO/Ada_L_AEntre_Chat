@@ -45,7 +45,7 @@ export async function testConnexion(req, res) {
         // 200 : { connecte : true, heure_serveur... }
         res.json(resultat)
     } catch (err) {
-        // En cas d'erreur , on renvois le bloc catch
-        res.status(500).json({ connecte: false, erreur: err.message })
+        console.error("Test de connexion à la base échoué :", err);
+        res.status(500).json({ connecte: false, erreur: "Base de données indisponible" });
     }
 }

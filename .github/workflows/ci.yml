@@ -1,0 +1,42 @@
+# STEP 1 : nommer le fichier
+name: CI 
+
+# STEP 2 : déclencheurs
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev]
+
+jobs:
+  back:
+    name: Back · tests Jest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: back
+    env:
+      JWT_SECRET: ${{ secrets.JWT_SECRET }} # Secret du JWT mis sans le github action
+      DATABASE_URL: ${{ secrets.DATABASE_URL}} # Secret URlde la base de donnée mis dans github action
+    steps: # 1. recuperer le code du repo sur la VM
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+
+  front:
+    name: Front · ESLint et build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: front
+    steps: # 2. recuperer le code du repo sur la VM
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

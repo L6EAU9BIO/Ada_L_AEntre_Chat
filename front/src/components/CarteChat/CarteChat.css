@@ -1,0 +1,73 @@
+/* La grille qui contient les cartes (dans Chat.css) */
+.liste-chats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.carte-chat {
+    background-color: white;
+    border-radius: 1.5rem;
+    padding: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carte-chat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Photo : placeholder avec initiale (pas de colonne photo en BDD) */
+.chat-photo {
+    height: 160px;
+    border-radius: 1rem;
+    background-color: #f8f6f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #e8a04c;
+}
+
+.chat-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.chat-infos h3 {
+    font-size: 1.3rem;
+    color: #4a3f35;
+}
+
+.chat-race {
+    color: #e8a04c;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.chat-details {
+    color: #6b5b4f;
+    font-size: 0.9rem;
+}
+
+.chat-arrivee {
+    color: #a99e92;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+/* Carte d'un chat déjà adopté */
+.carte-chat.adopte {
+    opacity: 0.55;
+}
+
+.carte-chat.adopte .chat-photo {
+    filter: grayscale(60%);
+}

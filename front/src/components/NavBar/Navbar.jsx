@@ -12,6 +12,7 @@ function Navbar() {
     const navigate= useNavigate()
     const { pathname } = useLocation()
     const dansReservation = pathname.startsWith("/reservation")
+    const dansNosChats = pathname.startsWith("/chat")
 
   return(  
     <>
@@ -25,8 +26,10 @@ function Navbar() {
             RESERVATION
         </button>
       
-        <button>
-
+        <button
+            className={dansNosChats ? "actif" : ""}
+            onClick={() => navigate("/chat")}>
+            
             <img src={ nosChatsIcon } className='nos-chats-icon'/>
             NOS CHATS
         </button>

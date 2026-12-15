@@ -7,6 +7,14 @@ export function connexion(email, motDePasse) {
     })
 }
 
+export function inscription(nom, prenom, email, motDePasse) {
+    return request("/auth/inscription", {
+        method: "POST",
+        body: JSON.stringify({ nom, prenom, email, motDePasse }),
+    });
+}
+
+
 export function utilisateurConnecte() {
     return request("/auth/moi")
 }

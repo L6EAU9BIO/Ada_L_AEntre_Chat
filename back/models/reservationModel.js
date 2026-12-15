@@ -41,13 +41,12 @@ export async function findById(id){
 }
 
 export async function creat(data) {
-    // requete pour créer un utilisateur
     const { rows } = await pool.query(
         `INSERT INTO reservations 
-            (date_reservation, places_reservation, room_id, customer_id, staff_id) 
-        VALUES ($1, $2, $3, $4,$5) 
+            (date_reservation, places_reservation, room_id, customer_id, staff_id, nom_contact, prenom_contact, tel_contact) 
+        VALUES ($1, $2, $3, $4,$5, $6, $7, $8) 
         RETURNING *`, 
-        [data.date_reservation, data.places_reservation, data.room_id, data.customer_id ?? null, data.staff_id ?? null]
+        [data.date_reservation, data.places_reservation, data.room_id, data.customer_id ?? null, data.staff_id ?? null, data.nom_contact, data.prenom_contact, data.tel_contact]
     )
     return rows[0]
 }

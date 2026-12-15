@@ -1,0 +1,28 @@
+.page-inscription {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carte-inscription {
+  background-color: white;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 24rem;   /* ← la largeur de la carte connexion */
+}
+
+.lien-connexion {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #6b5b4f;
+}
+
+.lien-connexion a {
+  color: #e8a04c;
+  font-weight: 600;
+  text-decoration: none;
+}

@@ -9,6 +9,7 @@
 
 .carte-salle h3 {
     color: var(--marron);
+    text-align: center;
 }
 
 .carte-salle-description {
@@ -20,6 +21,13 @@
     border: none;
     border-radius: 1rem;
     background-color: var(--orange);
-    color: var(--beige);
+    color: white;
     cursor: pointer;
+}
+
+.carte-salle img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.5rem;
 }

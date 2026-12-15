@@ -19,6 +19,20 @@ function validerReservation({ date_reservation, places_reservation, room_id }) {
   return error
 }
 
+function validerContact({ nom_contact, prenom_contact, tel_contact}) {
+  const error = {}
+  if(!nom_contact || typeof nom_contact !== "string" || (nom_contact.trim()).length === 0){
+    error.nom_contact = "Vous devez entrer un nom à la réservation"
+  }
+  if(!prenom_contact || typeof prenom_contact !== "string" || (prenom_contact.trim()).length === 0){
+    error.prenom_contact = "Vous devez entrer un prénom à la réservation"
+  }
+  if(!tel_contact || typeof tel_contact !== "string" || !/^0[1-9][0-9]{8}$/.test(tel_contact)){
+    error.tel_contact = "Vous devez entrer un numéro de téléphone au format valide à la réservation"
+  }
+  return error
+}
+
 /**
  * @openapi
  * /api/reservations/{id}:
@@ -111,7 +125,7 @@ export async function getReservationById(req, res, next) {
 export async function creatReservation(req, res, next) {
   try {
     const body = req.body ?? {}
-    const error = validerReservation(body)
+    const error = {...validerReservation(body), ...validerContact(body)}
     if (Object.keys(error).length > 0) {
       throw new ErrorHttp(422, "Données invalides", error)
     }

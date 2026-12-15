@@ -1,6 +1,6 @@
 import "./Connexion.css";
 import { useState } from "react";
-import { useNavigate, Navigate } from "react-router";
+import { useNavigate, Navigate, Link } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import LoginForm from "../components/LoginForm/LoginForm.jsx";
 
@@ -22,7 +22,12 @@ function Connexion() {
   if (utilisateur) return <Navigate to="/" replace />;
    return (
     <section className="page-connexion">
+     <div className="carte-connexion">
       <LoginForm onConnexion={handleConnexion} erreur={erreur} />
+      <p className="lien-inscription">Pas encore de compte ?{" "}
+      <Link to="/inscription">S'inscrire</Link>
+      </p>
+     </div>
     </section>
   );
 }
