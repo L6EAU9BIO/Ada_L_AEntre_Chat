@@ -1,6 +1,10 @@
 import * as chatModel from "../models/chatModel.js"
 
-
+function httpError(status, message) {
+    const err = new Error(message);
+    err.status = status;
+    return err;
+}
 
 // Verifie que l'ID est valide 
 function erreur(message, status){
@@ -62,4 +66,37 @@ export async function deleteChat(id){
     return chatModel.remove(numId)
 }
 
+// Partie rencontre
+export async function getRencontres(catId) {
+    await getChatById(catId);                  // 404 si le chat n'existe pas
+    return chatModel.findRencontresByCatId(catId);
+}
 
+export async function createRencontre(catId, customerId, dateRencontre, creneau) {
+
+    // La date est-elle valide (YYYY-MM-DD) ?
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateRencontre) || isNaN(new Date(dateRencontre))) {
+        throw httpError(400, "Date invalide (format attendu : YYYY-MM-DD)");
+    }
+    const aujourdhui = new Date().toISOString().slice(0, 10);
+    if (dateRencontre < aujourdhui) {
+        throw httpError(400, "La date ne peut pas être dans le passé");
+    }
+
+ // 4. Le créneau ? 
+    const reservees = await chatModel.findRencontresByCatId(catId);
+    const dejaPris = reservees.some(
+        (r) =>
+            new Date(r.date_rencontre).toISOString().slice(0, 10) === dateRencontre &&
+            r.creneau === creneau
+    );
+    if (dejaPris) throw httpError(409, "Ce créneau est déjà réservé");
+
+    // Création (la contrainte UNIQUE en base protège des réservations simultanées)
+    try {
+        return await chatModel.createRencontre(catId, customerId, dateRencontre, creneau);
+    } catch (err) {
+        if (err.code === "23505") throw httpError(409, "Ce créneau est déjà réservé");
+        throw err;
+    }
+}

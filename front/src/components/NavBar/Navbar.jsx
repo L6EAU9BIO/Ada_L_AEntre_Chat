@@ -13,6 +13,7 @@ function Navbar() {
     const { pathname } = useLocation()
     const dansReservation = pathname.startsWith("/reservation")
     const dansNosChats = pathname.startsWith("/chat")
+    const dansAdoption = pathname.startsWith("/adoption")
 
   return(  
     <>
@@ -39,7 +40,9 @@ function Navbar() {
             MENU
         </button>
       
-        <button>
+        <button
+        className={dansAdoption ? "actif" : ""}
+        onClick={() => navigate("/adoption")}>
             <img src={ adoptionIcon } className='adoption-icon'/>
             ADOPTION
         </button>

@@ -1,0 +1,178 @@
+.panneau-reservation {
+    position: sticky;
+    top: 2rem;
+    background-color: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* Retour */
+.bouton-retour {
+    align-self: flex-start;
+    border: none;
+    background: none;
+    color: #e8a04c;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.bouton-retour:hover {
+    text-decoration: underline;
+}
+
+/* Chat choisi */
+.panneau-chat h2 {
+    font-size: 1.4rem;
+    color: #4a3f35;
+}
+
+.panneau-chat p {
+    color: #e8a04c;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Sections */
+.panneau-section h3 {
+    font-size: 1rem;
+    color: #4a3f35;
+    margin-bottom: 0.6rem;
+}
+
+/* Calendrier */
+.calendrier {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.4rem;
+}
+
+.jour {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.5rem 0.2rem;
+    border: 2px solid transparent;
+    border-radius: 0.8rem;
+    background-color: #f8f6f0;
+    cursor: pointer;
+}
+
+.jour-nom, .jour-mois {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    color: #6b5b4f;
+}
+
+.jour-numero {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #4a3f35;
+}
+
+.jour.actif {
+    background-color: #e8a04c;
+}
+
+.jour.actif span {
+    color: white;
+}
+
+/* Date grisée / non disponible */
+.jour.reserve {
+    background-color: #eceae6;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.jour.reserve span {
+    color: #a99e92;
+}
+
+/* Créneaux */
+.liste-creneaux {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.creneau {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 1rem;
+    background-color: #f8f6f0;
+    font-weight: 700;
+    color: #4a3f35;
+    cursor: pointer;
+}
+
+.creneau.actif {
+    background-color: #e8a04c;
+    color: white;
+}
+
+/* Contact */
+.panneau-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.panneau-contact input {
+    padding: 0.7rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 1rem;
+    background-color: #f8f6f0;
+    font-size: 1rem;
+}
+
+.panneau-contact input:focus {
+    outline: none;
+    border-color: #e8a04c;
+}
+
+.erreur {
+    color: #c0392b;
+    font-size: 0.8rem;
+}
+
+/* Validation */
+.panneau-validation {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    border-top: 1px solid #f0ece6;
+    padding-top: 1rem;
+}
+
+.resume {
+    font-size: 0.9rem;
+    color: #6b5b4f;
+}
+
+.bouton-valider {
+    align-self: flex-end;
+    padding: 0.7rem 2.5rem;
+    border: none;
+    border-radius: 1rem;
+    background-color: #e8a04c;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bouton-valider:hover:not(:disabled) {
+    background-color: #d18d3a;
+}
+
+.bouton-valider:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

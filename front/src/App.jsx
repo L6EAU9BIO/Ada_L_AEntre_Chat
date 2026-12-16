@@ -10,6 +10,7 @@ import Reservation from "./pages/Reservation.jsx";
 import ConsulterReservations from "./pages/ConsulterReservations.jsx";
 import Inscription from "./pages/Inscription.jsx";
 import Chat from "./pages/Chat.jsx"
+import Adoption from "./pages/Adoption.jsx"
 
 
 function App() {
@@ -23,16 +24,17 @@ function App() {
 
         {/* Routes protégées */}
         <Route element={<RouteProtegee />}>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Navigate to="/reservation" replace />} />
-            <Route path="/reservation" element={<Booking />}>
-              <Route index element={<Reservation />} />
-              <Route path="consulter" element={<ConsulterReservations />} />
-            </Route>
+         <Route element={<Layout />}>
+          <Route path="/" element={<Navigate to="/reservation" replace />} />
+           <Route path="/reservation" element={<Booking />}>
+            <Route index element={<Reservation />} />
+             <Route path="consulter" element={<ConsulterReservations />} />
+           </Route>
 
-            <Route path="/chat" element={<Chat />} />
-          </Route>
-        </Route>
+         <Route path="/chat" element={<Chat />} />
+        <Route path="/adoption" element={<Adoption />} />   {/* ← ici */}
+      </Route>
+    </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

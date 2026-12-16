@@ -1,0 +1,119 @@
+.grille-chats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cartes par ligne */
+    gap: 1.5rem;
+    padding: 1.5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.adopt-chat {
+    background-color: white;
+    border-radius: 1.5rem;
+    padding: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;          /* occupe sa cellule de grille, pas plus */
+    max-width: 100%;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adopt-chat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.adopt-chat-photo {
+    height: 160px;
+    width: 100%;
+    border-radius: 1rem;
+    background-color: #f8f6f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #e8a04c;
+    flex-shrink: 0;
+}
+
+.adopt-chat-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.adopt-chat-nom {
+    margin: 0;
+    font-size: 1.3rem;
+    color: #4a3f35;
+}
+
+.adopt-chat-race {
+    margin: 0;
+    color: #e8a04c;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.adopt-chat-details {
+    margin: 0;
+    color: #6b5b4f;
+    font-size: 0.9rem;
+}
+
+.adopt-chat-bouton {
+    margin-top: auto;
+    width: 100%;
+    cursor: pointer;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-size: 0.85rem;
+    background-color: #e8a04c;
+    color: white;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+.adopt-chat-bouton:hover {
+    filter: brightness(1.08);
+}
+
+.contenu-adoption {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.contenu-adoption.avec-panneau {
+    grid-template-columns: 1fr 380px;
+}
+
+.panneau-reservation {
+    position: sticky;
+    top: 2rem;
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* tablette */
+@media (max-width: 900px) {
+    .grille-chats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* mobile */
+@media (max-width: 560px) {
+    .grille-chats {
+        grid-template-columns: 1fr;
+    }
+}
