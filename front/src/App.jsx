@@ -24,17 +24,17 @@ function App() {
 
         {/* Routes protégées */}
         <Route element={<RouteProtegee />}>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Navigate to="/reservation" replace />} />
-            <Route path="/reservation" element={<Booking />}>
-              <Route index element={<Reservation />} />
-              <Route path="consulter" element={<ConsulterReservations />} />
-            </Route>
+         <Route element={<Layout />}>
+          <Route path="/" element={<Navigate to="/reservation" replace />} />
+           <Route path="/reservation" element={<Booking />}>
+            <Route index element={<Reservation />} />
+             <Route path="consulter" element={<ConsulterReservations />} />
+           </Route>
 
-            <Route path="/chat" element={<Chat />} />
-          </Route>
-          <Route path="/adoption" element={<Adoption />}/>
-        </Route>
+         <Route path="/chat" element={<Chat />} />
+        <Route path="/adoption" element={<Adoption />} />   {/* ← ici */}
+      </Route>
+    </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

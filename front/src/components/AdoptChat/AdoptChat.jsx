@@ -19,15 +19,23 @@ function calculerAge(dateNaissance) {
 }
 
 function AdoptChat({ chat, onAdopter }) {
+    const initiale = (chat.nom || "?").charAt(0).toUpperCase()
+
     return (
         <article className="adopt-chat">
-            <h3 className="adopt-chat-nom">{chat.nom}</h3>
+            <div className="adopt-chat-photo" aria-hidden="true">
+                {initiale}
+            </div>
 
-            <ul className="adopt-chat-infos">
-                <li>Race : {chat.race}</li>
-                <li>{chat.sexe === "F" ? "Femelle" : "Mâle"}</li>
-                <li>{calculerAge(chat.date_naissance)}</li>
-            </ul>
+            <div className="adopt-chat-infos">
+                <h3 className="adopt-chat-nom">{chat.nom}</h3>
+                <p className="adopt-chat-race">{chat.race}</p>
+                <p className="adopt-chat-details">
+                    {chat.sexe === "F" ? "Femelle" : "Mâle"}
+                    {" · "}
+                    {calculerAge(chat.date_naissance)}
+                </p>
+            </div>
 
             <button
                 type="button"

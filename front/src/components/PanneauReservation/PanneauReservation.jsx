@@ -1,97 +1,74 @@
-import { useState } from "react";
-import "./PanneauReservation.css";
+import { useState } from "react"
+import "./PanneauReservation.css"
 
-// Les horaires de creneaux
-const CRENEAUX = ["12H", "13H15", "14H", "15H15"];
-
-// Validation identique au CHECK SQL de ta table reservations 
-const REGEX_TEL = /^0[1-9][0-9]{8}$/;
-
-// GENERATION DU CALENDRIER
-//les 7 prochains jours (demain → +7)
+const CRENEAUX = ["12H", "13H15", "14H", "15H15"]
+const REGEX_TEL = /^0[1-9][0-9]{8}$/
 
 function genererJours(nombre = 7) {
-    const jours = [];
-    const formatJour = new Intl.DateTimeFormat("fr-FR", { weekday: "short" });
-    const formatMois = new Intl.DateTimeFormat("fr-FR", { month: "short" });
+    const jours = []
+    const formatJour = new Intl.DateTimeFormat("fr-FR", { weekday: "short" })
+    const formatMois = new Intl.DateTimeFormat("fr-FR", { month: "short" })
 
     for (let i = 1; i <= nombre; i++) {
-        const date = new Date();          // aujourd'hui
-        date.setDate(date.getDate() + i); // on décale de i jours
+        const date = new Date()
+        date.setDate(date.getDate() + i)
 
         jours.push({
-            
             iso: date.toISOString().slice(0, 10),
-
-            // Les 3 lignes affichées dans le bouton :
-            jour: formatJour.format(date).toUpperCase().replace(".", ""), // "MAR"
-            numero: date.getDate(),                                       // 11
-            mois: formatMois.format(date).replace(".", ""),               // "déc"
-        });
+            jour: formatJour.format(date).toUpperCase().replace(".", ""),
+            numero: date.getDate(),
+            mois: formatMois.format(date).replace(".", ""),
+        })
     }
-    return jours;
+    return jours
 }
 
-
-// Tout lui est passé par les props et tout remonte
 function PanneauReservation({
-    chat,             
-    datesReservees,   
-    dateChoisie,     
-    creneauChoisi,    
-    onChoisirDate,    
-    onChoisirCreneau, 
-    onRetour,         
-    onValider,        
+    chat,
+    datesReservees,
+    dateChoisie,
+    creneauChoisi,
+    onChoisirDate,
+    onChoisirCreneau,
+    onRetour,
+    onValider,
 }) {
+    const [nom, setNom] = useState("")
+    const [telephone, setTelephone] = useState("")
+    const [erreurTel, setErreurTel] = useState("")
 
-    // uniquement les champs du formulaire de contact.
-    // Date et créneau, eux, vivent dans le hook car ils composent
-    const [nom, setNom] = useState("");
-    const [telephone, setTelephone] = useState("");
-    const [erreurTel, setErreurTel] = useState("");
+    const jours = genererJours()
+    const dates = datesReservees ?? [] // ← évite le crash si API en 500
 
-    // Le calendrier sera generer a chaque rendu. 
-    const jours = genererJours();
-
-    // on regarde si une date du back correspond
-    // à un jour affiché. some() = "existe-t-il au moins une..."
     function estReservee(iso) {
-        return datesReservees.some((d) => d.date_rencontre === iso);
+        return dates.some((d) => d.date_rencontre === iso)
     }
 
-    // on valide à chaque frappe pour donner un retour immédiat,
-    // mais on n'affiche l'erreur que si le champ n'est pas vide
     function handleChangerTel(valeur) {
-        setTelephone(valeur);
+        setTelephone(valeur)
         setErreurTel(
             valeur && !REGEX_TEL.test(valeur)
                 ? "Numéro invalide (10 chiffres, commence par 0)"
                 : ""
-        );
+        )
     }
 
-    // Toutes les conditions doivent être vraies pour activer le
-    // bouton : si l'une est fausse, tout est faux.
     const formulaireValide =
-        dateChoisie &&           
-        creneauChoisi &&        
-        nom.trim() &&            
-        REGEX_TEL.test(telephone); 
+        dateChoisie &&
+        creneauChoisi &&
+        nom.trim() &&
+        REGEX_TEL.test(telephone)
 
-   
-    //  Conserver les données de contact et on remonte
-    // au hook. Le hook fusionnera avec date/creneau puis appelera
     function handleValider() {
         onValider({
             nom_contact: nom.trim(),
             tel_contact: telephone,
-        });
+        })
     }
 
     return (
         <aside className="panneau-reservation">
-            <button className="bouton-retour" onClick={onRetour}>
+            <button type="button" className="bouton-retour" onClick={onRetour}>
                 ← Choisir un autre chat
             </button>
 
@@ -102,41 +79,32 @@ function PanneauReservation({
                 </p>
             </div>
 
-            {/* ============ CALENDRIER ============ */}
             <div className="panneau-section">
                 <h3>Choisir une date</h3>
                 <div className="calendrier">
                     {jours.map((j) => {
-                        // 3 états possibles pour chaque jour :
-                        // - reserve  → grisé, cliquer est impossible (disabled)
-                        // - actif    → sélectionné par l'utilisateur (orange)
-                        // - neutre   → cliquable, fond beige
-                        const reserve = estReservee(j.iso);
-                        const actif = dateChoisie === j.iso;
+                        const reserve = estReservee(j.iso)
+                        const actif = dateChoisie === j.iso
 
                         return (
                             <button
                                 key={j.iso}
                                 type="button"
-                                // disabled = le navigateur bloque le clic tout seul,
                                 disabled={reserve}
-                                // Les classes s'ADDITIONNENT selon l'état.
-                                // Ex : un jour réservé ET sélectionné aurait
-                                // "jour actif reserve" (le disabled empêche ça en pratique)
-                                className={`jour ${actif ? "actif" : ""} ${reserve ? "reserve" : ""}`}
-                               
+                                className={`jour ${actif ? "actif" : ""} ${
+                                    reserve ? "reserve" : ""
+                                }`}
                                 onClick={() => onChoisirDate(j.iso)}
                             >
                                 <span className="jour-nom">{j.jour}</span>
                                 <span className="jour-numero">{j.numero}</span>
                                 <span className="jour-mois">{j.mois}</span>
                             </button>
-                        );
+                        )
                     })}
                 </div>
             </div>
 
-            {/* ============ CRÉNEAUX ============ */}
             <div className="panneau-section">
                 <h3>Choisir un horaire</h3>
                 <div className="liste-creneaux">
@@ -144,7 +112,9 @@ function PanneauReservation({
                         <button
                             key={c}
                             type="button"
-                            className={`creneau ${creneauChoisi === c ? "actif" : ""}`}
+                            className={`creneau ${
+                                creneauChoisi === c ? "actif" : ""
+                            }`}
                             onClick={() => onChoisirCreneau(c)}
                         >
                             {c}
@@ -153,7 +123,6 @@ function PanneauReservation({
                 </div>
             </div>
 
-           
             <div className="panneau-section panneau-contact">
                 <input
                     type="text"
@@ -167,23 +136,25 @@ function PanneauReservation({
                     value={telephone}
                     onChange={(e) => handleChangerTel(e.target.value)}
                 />
-                
                 {erreurTel && <p className="erreur">{erreurTel}</p>}
             </div>
 
-            {/* ============ RÉSUMÉ + VALIDATION ============ */}
             <div className="panneau-validation">
-                
                 <p className="resume">
                     Rencontre avec <strong>{chat.nom}</strong>
-                    {dateChoisie && <> — {new Date(dateChoisie).toLocaleDateString("fr-FR", {
-                        weekday: "long", day: "numeric", month: "long",
-                    })}</>}
+                    {dateChoisie && (
+                        <>
+                            {" — "}
+                            {new Date(dateChoisie).toLocaleDateString("fr-FR", {
+                                weekday: "long",
+                                day: "numeric",
+                                month: "long",
+                            })}
+                        </>
+                    )}
                     {creneauChoisi && <>, {creneauChoisi}</>}
                 </p>
 
-                {/* disabled = bouton inactif tant que formulaireValide
-                    est falsy. Rien à coder de plus : le navigateur gère. */}
                 <button
                     type="button"
                     className="bouton-valider"
@@ -194,7 +165,7 @@ function PanneauReservation({
                 </button>
             </div>
         </aside>
-    );
+    )
 }
 
-export default PanneauReservation;
+export default PanneauReservation

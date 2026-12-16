@@ -1,41 +1,6 @@
-.page-adoption {
-    padding: 2rem;
-}
-
-/* Filtres en haut */
-.filtres-adoption {
-    display: flex;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-}
-
-/* Le contenu : 1 colonne par défaut, 2 colonnes quand un chat est sélectionné */
-.contenu-adoption {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    align-items: start;
-}
-
-.contenu-adoption.avec-panneau {
-    grid-template-columns: 1fr 380px; 
-}
-
-/* Grille des cartes */
 .grille-chats {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 1.5rem;
-}
-
-/* Le panneau latéral */
-.panneau-reservation {
-    position: sticky;      
-    top: 2rem;
-    background-color: white;
-    border-radius: 1.5rem;
-    padding: 1.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    max-height: calc(100vh - 4rem);
-    overflow-y: auto;      
+    padding: 2rem;
 }

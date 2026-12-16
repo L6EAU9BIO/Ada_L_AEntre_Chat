@@ -249,7 +249,7 @@ export async function getRencontres(req, res, next) {
             return res.status(400).json({ message: "Identifiant invalide" })
         }
 
-        const rencontres = await chatService.findRencontresByCatId(catId)
+        const rencontres = await chatService.getRencontres(catId)
         res.json(rencontres)
     } catch (err) {
         next(err)
